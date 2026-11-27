@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use these results, please cite the preprint.
+title: Isometric cycles in flip graphs of monotone paths
+authors:
+- family-names: SMC
+keywords:
+- polyhedral-combinatorics
+- discrete-geometry
+- convex-polytopes
+- monotone-paths
+- flip-graphs
+- graph-diameter
+- isometric-cycles
+- fiber-polytopes
+- graph-theory
+- lean4
+preferred-citation:
+  type: unpublished
+  title: Isometric cycles in flip graphs of monotone paths
+  authors:
+  - family-names: SMC
+  year: 2026
+  notes: Preprint

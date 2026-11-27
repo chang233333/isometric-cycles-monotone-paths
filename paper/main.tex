@@ -1,0 +1,106 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\raggedbottom
+\widowpenalty=7000 \clubpenalty=7000
+\hypersetup{pdftitle={Isometric cycles in flip graphs of monotone paths}}
+\begin{document}
+\begin{center}\vspace*{.2em}
+{\LARGE\bfseries Isometric cycles in flip graphs of monotone paths\par}
+\end{center}
+\begin{abstract}
+For a convex 3-polytope with \(F\) facets, the flip graph of monotone paths contains an isometric cycle of length \(F\) for every generic linear objective. Rotating a second objective in the level plane produces a closed sequence of paths in which each facet flips once. A path connecting two vertices of this cycle determines an integral chain of facets. The kernel of the boundary map on the polyhedral sphere then gives the exact distance between the two paths. The minimum flip-graph diameter among 3-polytopes with \(N\) vertices is \(\lfloor(N+5)/4\rfloor\), as conjectured by Athanasiadis, De Loera and Zhang.
+\end{abstract}
+
+\section{A cycle indexed by the facets}
+
+Let \(P\subset\R^3\) be a convex 3-polytope. Orient its edges by a linear objective \(f\) that is nonconstant on each edge. The two boundary arcs of any facet from its lowest vertex to its highest vertex are directed paths. Replacing one complete arc by the other is a facet flip. Write \(G(P,f)\) for the undirected graph of complete monotone paths from the minimum of \(P\) to its maximum, with adjacency given by one flip.
+
+Athanasiadis, De Loera and Zhang proposed that \(\diam G(P,f)\) is at least half the number of facets, rounded down, and conjectured the minimum over polytopes with a prescribed number of vertices \cite[\S6]{adlz}. The paths on which we measure this distance arise by maximizing another linear objective along the fibers of \(f\). These are the coherent paths of the monotone path polytope \cite{bs}. Their cyclic order in dimension three also gives their distances in the graph of \emph{all} monotone paths.
+
+\begin{theorem}\label{cycle}
+For every convex 3-polytope \(P\) with \(F\) facets and every edge-generic \(f\), the graph \(G(P,f)\) contains an isometric cycle of length \(F\).
+\end{theorem}
+
+\begin{theorem}\label{minimum}
+For each \(N\ge4\) the minimum of \(\diam G(P,f)\) over \(N\)-vertex convex 3-polytopes and generic objectives is \(\lfloor(N+5)/4\rfloor\). For even \(N\) a simple polytope attains the minimum.
+\end{theorem}
+
+\section{Rotating a section objective}
+
+Write \(f(x)=c\cdot x\). The strict inequalities specifying the directions of the finitely many edges form an open set of vectors \(c\). All give the same paths and the same facet flips. Within this set choose \(c\) so all vertex heights differ, \(c\) is parallel to no facet normal, and \(c\) lies in no plane spanned by two linearly independent facet normals. Only finitely many proper subspaces have been excluded.
+
+Put \(H=c^\perp\). For each facet \(B\), project its outward normal orthogonally into \(H\), obtaining \(m_B\ne0\). The positive rays through the \(m_B\) are distinct. Indeed collinear projections of two independent normals would place \(c\) in their span. Positively parallel outward normals support the same facet, while opposite normals project to opposite rays.
+
+\begin{lemma}\label{paths}
+In each open sector between successive rays, a section objective \(u\in H\) determines one complete monotone path \(\gamma(u)\). Moving to the next sector changes the path by precisely the flip in the common boundary ray's facet.
+\end{lemma}
+\begin{proof}
+At height \(t\), maximize \(u\cdot x\) on the section \(P_t=P\cap f^{-1}(t)\). At an interior height \(P_t\) is a polygon. The relative interior of each of its edges lies on a facet of \(P\), and the outward normal of that section edge is the projected facet normal. These facts also hold when the plane passes through a vertex. Intersecting the relative interior of the minimal face containing a point lowers its local dimension by one, since \(f\) is nonconstant on every positive-dimensional face. Thus a section objective off the marked rays has a unique maximizer at every height. At either extreme height there is only one feasible point.
+
+Between two successive vertex heights the same edges and facets meet the section and their cyclic order is fixed. The maximizing section vertex follows a single edge of \(P\) through this interval. The maximizer is continuous in height. In fact any sequence of maximizers at \(t_j\to t\) has a convergent subsequence by compactness. Each point in \(P_t\) can be approximated from \(P_{t_j}\) by convex interpolation with a point at a higher or lower height as appropriate. Taking limits in the maximizing inequalities makes the subsequential limit the unique maximizer at \(t\). Successive selected edges therefore meet, and together trace a monotone path. The marked rays contain all section-edge normals for all heights, so this path is constant throughout an open sector.
+
+At a regular height strictly between the extreme heights of a facet \(B\), the interval \(B\cap P_t\) is a section edge. As \(u\) crosses the ray of \(m_B\), its two endpoints exchange as maximizers. Varying \(t\) traces the two directed boundary arcs of \(B\). Outside the height range of \(B\), no section edge has this normal, so the path there is unchanged. Regular heights and continuity determine the full path, including its endpoints. This proves the claim for nonsimple vertices as well.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.89\linewidth]{figures/fan.pdf}
+\caption{Take the tetrahedron with vertices \((0,0,0),(1,0,1),(0,1,2),(0,0,3)\) in increasing height order. \(F_i\) is the facet opposite vertex \(i\). The outward rays split the plane of secondary objectives into four sectors. Each path label lists its vertices.}\label{fig:tet}
+\end{figure}
+
+\section{Distances from the boundary map}
+
+Orient the polyhedral sphere consistently and fix reference orientations for its edges. Regard a directed path as an integral 1-chain. One flip in \(B\) changes the chain by \(\partial B\) or by \(-\partial B\). Write \(S\) for the sum of all coherently oriented facets. In the cellular chain group one has
+\[
+                \ker(\partial_2)=\Z S .
+\]
+Indeed the two incident facets induce opposite orientations at their common edge, so a cycle has the same coefficient on adjacent facets. The facet adjacency graph is connected, and \(\partial S=0\).
+
+\begin{proof}[Proof of Theorem~\ref{cycle}]
+Rotate \(u\) once around \(H\). Lemma~\ref{paths} gives a closed walk of length \(F\) crossing each facet once. A segment of \(k\) consecutive flips, \(0<k<F\), gives a 2-chain \(C\) with coefficients of magnitude one on those \(k\) facets and zero elsewhere. Its coefficients are nonconstant, so \(\partial C\ne0\). Thus all \(F\) sector paths are distinct.
+
+Any other flip walk joining the same endpoints, in the same order, defines a chain \(D\) with \(\partial D=\partial C\). Its length is at least \(\|D\|_1\), since every flip contributes one signed facet. Write \(D=C+hS\), \(h\in\Z\). For \(h=0\) this gives length at least \(k\). For \(h\ne0\) the \(F-k\) facets outside \(C\) each contribute at least one, giving length at least \(F-k\). The two arcs of the closed walk realize lengths \(k\) and \(F-k\), so the distance is \(\min\{k,F-k\}\).
+\end{proof}
+
+\section{Polytopes attaining the minimum}
+
+Let \(E\) be the number of edges. Vertex degrees and Euler's relation give
+\[
+ 2E\ge3N,\qquad F=E-N+2\ge\lceil N/2\rceil+2 .
+\]
+Theorem~\ref{cycle} yields \(\diam G(P,f)\ge\lfloor F/2\rfloor\ge\lfloor(N+5)/4\rfloor\). To attain this bound we exhibit examples with exactly \(F\) monotone paths. In that case the isometric cycle uses every graph vertex and already determines the diameter.
+
+For \(N=2k\ge6\), let \(R\) be a convex \(k\)-gon and take \(R\times[0,1]\). Use \(f(x,z)=h(x)+z\), where \(h\) is a generic linear form on \(R\). Every vertical edge points upwards, and the two copies of \(R\) have the same boundary orientation. The projection of a complete path follows one of the two boundary chains from the lowest to the highest vertex of \(R\). If this chain has \(r\) edges, the vertical move can be made at any of its \(r+1\) vertices. The lengths of the two chains sum to \(k\). Hence there are \(k+2\) paths and \(k+2\) facets. Such prisms are simple.
+
+For \(N=2k-1\ge5\), choose a convex \(k\)-gon \(R\) in the \(xy\)-plane with distinct vertex \(x\)-coordinates and minimum \(x=0\) at \(q\). Use the polytope
+\[
+             \{(x,y,z):(x,y)\in R,\ 0\le z\le x\}
+\]
+with objective \(x+z\). Its two polygonal facets meet at the single vertex over \(q\). All other vertices of \(R\) have two lifts. Each side of \(R\) supports one lateral facet, so \(F=k+2\). Both polygonal facets are oriented by increasing \(x\), and every nondegenerate vertical edge points upwards. On a projected chain of \(r\) edges the choice at \(q\) means starting along the upper facet. Each of the other \(r\) choices means switching at the corresponding vertex. This again gives \(k+2\) paths. Small perturbations of either construction, when needed, separate vertex heights while preserving all edge orientations.
+
+Finally a tetrahedron (\(N=4\)) has four paths, indexed by the subsets of its two intermediate vertices, and four facets. In the three constructions \(\lfloor F/2\rfloor=\lfloor(N+5)/4\rfloor\), proving Theorem~\ref{minimum}.
+
+\begin{thebibliography}{9}
+\bibitem{adlz} C. A. Athanasiadis, J. A. De Loera and Z. Zhang. \href{https://doi.org/10.1002/jgt.22725}{Enumerative problems for arborescences and monotone paths on polytope graphs}. \emph{J. Graph Theory} 99 (2022), 58--81.
+
+\bibitem{bs} L. J. Billera and B. Sturmfels. \href{https://doi.org/10.2307/2946575}{Fiber polytopes}. \emph{Ann. of Math.} 135 (1992), 527--549.
+\end{thebibliography}
+\end{document}
